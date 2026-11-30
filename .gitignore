@@ -1,0 +1,20 @@
+# Datos (varios GB, GitHub no acepta ficheros de más de 100 MB)
+data/
+*.mrc
+*.npy
+*.tif
+*.tiff
+*.zarr
+
+# Entorno de Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Modelos entrenados
+*.pt
+*.pth
+
+# Sistema
+.DS_Store
+Thumbs.db

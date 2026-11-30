@@ -1,0 +1,22 @@
+# Entorno del DL Report (cryo-ET). Python 3.12 o 3.13 recomendado.
+
+# Datos: leer tomogramas y vistas
+numpy>=1.26
+mrcfile>=1.5
+tifffile>=2024.1
+
+# Análisis, figuras y métricas
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+scikit-image>=0.22      # SSIM
+scikit-learn>=1.4       # k-means (bloque 3), F1 y matriz de confusión (bloque 2)
+tqdm>=4.66
+
+# Deep learning (en Windows, el torch de PyPI ya es la versión CPU)
+torch>=2.2
+torchvision>=0.17
+transformers>=4.40      # DINOv2 y CLIP (bloque 2)
+
+# Notebooks en VS Code
+ipykernel>=6.29
