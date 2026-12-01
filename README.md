@@ -133,4 +133,4 @@ are documented in Appendix A of both reports.
 
 ---
 
-<p align="center">Made with ☕, 🧊 and a lot of noisy tomograms · Paula Martín Fernández · ETSIT-UPM</p>
+<p align="center">Made with ☕ and a lot of noisy tomograms · Paula Martín Fernández · ETSIT-UPM</p>
