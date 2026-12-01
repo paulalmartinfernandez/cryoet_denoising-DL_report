@@ -1,0 +1,133 @@
+[23:36:17] ===== inicio (9 ejecuciones) =====
+[23:36:17] [1/9] 00_eda  (00_eda.ipynb )
+[23:37:06]     ok en 0.8 min -> ejecutados/00_eda.ipynb
+[23:37:06] [2/9] 01_cnn  (01_cnn_denoising.ipynb )
+[23:37:43]     ok en 0.6 min -> ejecutados/01_cnn.ipynb
+[23:37:43] [3/9] 02_ninguna  (02_rnn_z.ipynb {'RNN': "'ninguna'"})
+[23:48:52]     ok en 11.2 min -> ejecutados/02_ninguna.ipynb
+[23:48:52] [4/9] 02_lstm  (02_rnn_z.ipynb {'RNN': "'lstm'"})
+[23:49:00]     ERROR en 02_lstm: CellExecutionError: An error occurred while executing the following cell:
+------------------
+model = RedSecuenciaZ(RNN).to(device)
+with torch.no_grad():
+    print('salida :', model(torch.zeros(2, L, 1, PARCHE, PARCHE, device=device)).shape)
+    print('entera :', model(torch.zeros(1, L, 1, 600, 600, device=device)).shap
+Traceback (most recent call last):
+  File "C:\Users\paula\Desktop\uni\MASTER\MLLB\DL project\ejecutar_todos.py", line 87, in <module>
+    ejecutar(nombre_nb, etiqueta, cambios)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\paula\Desktop\uni\MASTER\MLLB\DL project\ejecutar_todos.py", line 74, in ejecutar
+    cliente.execute()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\paula\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\paula\AppData\Local\Python\pythoncore-3.13-64\Lib\asyncio\base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\paula\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\nbclient\client.py", line 709, in async_execute
+    await self.async_execute_cell(
+        cell, index, execution_count=self.code_cells_executed + 1
+    )
+  File "C:\Users\paula\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\paula\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+model = RedSecuenciaZ(RNN).to(device)
+with torch.no_grad():
+    print('salida :', model(torch.zeros(2, L, 1, PARCHE, PARCHE, device=device)).shape)
+    print('entera :', model(torch.zeros(1, L, 1, 600, 600, device=device)).shape)
+N_PARAMS = sum(p.numel() for p in model.parameters() if p.requires_grad)
+print('parámetros entrenables:', f'{N_PARAMS:,}')
+if RNN != 'ninguna':
+    print('  de ellos en la RNN  :', f'{sum(p.numel() for p in model.rnn.parameters()):,}')
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mRuntimeError[39m                              Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[6][39m[32m, line 3[39m
+[32m      1[39m model = RedSecuenciaZ(RNN).to(device)
+[32m      2[39m [38;5;28;01mwith[39;00m torch.no_grad():
+[32m----> [39m[32m3[39m     print([33m'salida :'[39m, model(torch.zeros([32m2[39m, L, [32m1[39m, PARCHE, PARCHE, device=device)).shape)
+[32m      4[39m     print([33m'entera :'[39m, model(torch.zeros([32m1[39m, L, [32m1[39m, [32m600[39m, [32m600[39m, device=device)).shape)
+[32m      5[39m N_PARAMS = sum(p.numel() [38;5;28;01mfor[39;00m p [38;5;28;01min[39;00m model.parameters() [38;5;28;01mif[39;00m p.requires_grad)
+[32m      6[39m print([33m'parámetros entrenables:'[39m, f'{N_PARAMS:,}')
+
+[36mFile [39m[32m~\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\torch\nn\modules\module.py:1787[39m, in [36mModule._wrapped_call_impl[39m[34m(self, *args, **kwargs)[39m
+[32m   1785[39m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m._compiled_call_impl(*args, **kwargs)  [38;5;66;03m# type: ignore[misc][39;00m
+[32m   1786[39m [38;5;28;01melse[39;00m:
+[32m-> [39m[32m1787[39m     [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43m_call_impl[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\torch\nn\modules\module.py:1798[39m, in [36mModule._call_impl[39m[34m(self, *args, **kwargs)[39m
+[32m   1793[39m [38;5;66;03m# If we don't have any hooks, we want to skip the rest of the logic in[39;00m
+[32m   1794[39m [38;5;66;03m# this function, and just call forward.[39;00m
+[32m   1795[39m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m ([38;5;28mself[39m._backward_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._backward_pre_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._forward_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._forward_pre_hooks
+[32m   1796[39m         [38;5;129;01mor[39;00m _global_backward_pre_hooks [38;5;129;01mor[39;00m _global_backward_hooks
+[32m   1797[39m         [38;5;129;01mor[39;00m _global_forward_hooks [38;5;129;01mor[39;00m _global_forward_pre_hooks):
+[32m-> [39m[32m1798[39m     [38;5;28;01mreturn[39;00m [30;43mforward_call[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m   1800[39m result = [38;5;28;01mNone[39;00m
+[32m   1801[39m called_always_called_hooks = [38;5;28mset[39m()
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 40[39m, in [36mRedSecuenciaZ.forward[39m[34m(self, x)[39m
+[32m     36[39m             r = self.rnn(e2[:, centro])                         [38;5;66;03m# (B, 2*hidden, 32, 32)[39;00m
+[32m     37[39m         [38;5;28;01melse[39;00m:
+[32m     38[39m             [38;5;66;03m# 2. una secuencia por píxel: (B, L, c2, h, w) -> (B*h*w, L, c2)[39;00m
+[32m     39[39m             s = e2.permute([32m0[39m, [32m3[39m, [32m4[39m, [32m1[39m, [32m2[39m).reshape(B * h * w, L, c2)
+[32m---> [39m[32m40[39m             out, _ = self.rnn(s)                                [38;5;66;03m# (B*h*w, L, 2*hidden)[39;00m
+[32m     41[39m             [38;5;66;03m# 3. salida en la vista central y vuelta a forma de imagen[39;00m
+[32m     42[39m             r = out[:, centro].reshape(B, h, w, -[32m1[39m).permute([32m0[39m, [32m3[39m, [32m1[39m, [32m2[39m)
+[32m     43[39m 
+
+[36mFile [39m[32m~\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\torch\nn\modules\module.py:1787[39m, in [36mModule._wrapped_call_impl[39m[34m(self, *args, **kwargs)[39m
+[32m   1785[39m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m._compiled_call_impl(*args, **kwargs)  [38;5;66;03m# type: ignore[misc][39;00m
+[32m   1786[39m [38;5;28;01melse[39;00m:
+[32m-> [39m[32m1787[39m     [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43m_call_impl[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\torch\nn\modules\module.py:1798[39m, in [36mModule._call_impl[39m[34m(self, *args, **kwargs)[39m
+[32m   1793[39m [38;5;66;03m# If we don't have any hooks, we want to skip the rest of the logic in[39;00m
+[32m   1794[39m [38;5;66;03m# this function, and just call forward.[39;00m
+[32m   1795[39m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m ([38;5;28mself[39m._backward_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._backward_pre_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._forward_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._forward_pre_hooks
+[32m   1796[39m         [38;5;129;01mor[39;00m _global_backward_pre_hooks [38;5;129;01mor[39;00m _global_backward_hooks
+[32m   1797[39m         [38;5;129;01mor[39;00m _global_forward_hooks [38;5;129;01mor[39;00m _global_forward_pre_hooks):
+[32m-> [39m[32m1798[39m     [38;5;28;01mreturn[39;00m [30;43mforward_call[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m   1800[39m result = [38;5;28;01mNone[39;00m
+[32m   1801[39m called_always_called_hooks = [38;5;28mset[39m()
+
+[36mFile [39m[32m~\Desktop\uni\MASTER\MLLB\DL project\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1165[39m, in [36mLSTM.forward[39m[34m(self, input, hx)[39m
+[32m   1161[39m         hx = [38;5;28mself[39m.permute_hidden(hx, sorted_indices)
+[32m   1163[39m [38;5;28;01mif[39;00m batch_sizes [38;5;129;01mis[39;00m [38;5;28;01mNone[39;00m:
+[32m   1164[39m     [38;5;66;03m# pyrefly: ignore [no-matching-overload][39;00m
+[32m-> [39m[32m1165[39m     result = [30;43m_VF[39;49m[30;43m.[39;49m[30;43mlstm[39;49m[30;43m([39;49m
+[32m   1166[39m [30;43m        [39;49m[30;43minput[39;49m[30;43m,[39;49m
+[32m   1167[39m [30;43m        [39;49m[30;43mhx[39;49m[30;43m,[39;49m
+[32m   1168[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43m_flat_weights[39;49m[30;43m,[39;49m[30;43m  [39;49m[30;43;03m# type: ignore[arg-type][39;49;00m
+[32m   1169[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mbias[39;49m[30;43m,[39;49m
+[32m   1170[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mnum_layers[39;49m[30;43m,[39;49m
+[32m   1171[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mdropout[39;49m[30;43m,[39;49m
+[32m   1172[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mtraining[39;49m[30;43m,[39;49m
+[32m   1173[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mbidirectional[39;49m[30;43m,[39;49m
+[32m   1174[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mbatch_first[39;49m[30;43m,[39;49m
+[32m   1175[39m [30;43m    [39;49m[30;43m)[39;49m
+[32m   1176[39m [38;5;28;01melse[39;00m:
+[32m   1177[39m     [38;5;66;03m# pyrefly: ignore [no-matching-overload][39;00m
+[32m   1178[39m     result = _VF.lstm(
+[32m   1179[39m         [38;5;28minput[39m,
+[32m   1180[39m         batch_sizes,
+[32m   (...)[39m[32m   1187[39m         [38;5;28mself[39m.bidirectional,
+[32m   1188[39m     )
+
+[31mRuntimeError[39m: !train INTERNAL ASSERT FAILED at "C:\\actions-runner\\_work\\pytorch\\pytorch\\aten\\src\\ATen\\native\\mkldnn\\xpu\\RNN.cpp":35, please report a bug to PyTorch. oneDNN LSTM on XPU only supports inference mode
+
+
+[23:49:00] [5/9] 02_gru  (02_rnn_z.ipynb {'RNN': "'gru'"})
+[00:14:54] ===== inicio (3 ejecuciones) =====
+[00:14:54] [1/3] 02_rnn  (02_rnn_z.ipynb )
+[00:53:45]     ok en 38.9 min -> ejecutados/02_rnn.ipynb
+[00:53:45] [2/3] 03_atencion  (03_atencion_transformer.ipynb )
+[03:46:26]     ok en 172.7 min -> ejecutados/03_atencion.ipynb
+[03:46:26] [3/3] 04_cpc  (04_cpc_autosupervisado.ipynb )
+[04:28:10]     ok en 41.7 min -> ejecutados/04_cpc.ipynb
+[04:28:10] ===== fin: 253.3 min en total =====
